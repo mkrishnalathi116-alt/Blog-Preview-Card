@@ -1,0 +1,128 @@
+*,
+*::after,
+*::before {
+/* it selects all the elements and the pseudo-elements before and after them*/
+    box-sizing: border-box;
+/* To make element sizing predictable and prevent padding, margin and borders from increasing the specified dimensions. */
+}
+* {
+    margin: 0;
+    padding: 0;
+/* reseting them to control spacing ourselves */
+}
+:root {
+    --Yellow: hsl(47, 88%, 63%);
+    --White: hsl(0, 0%, 100%);
+    --Gray500: hsl(0, 0%, 42%);
+    --Gray950: hsl(0, 0%, 7%);
+}
+body {
+    display: grid;
+    grid-template-rows: 1fr auto 1fr;
+/* To place the main content in the middle row while distributing the remaining space equally above and below it. */
+    min-height: 100vh;
+    min-height: 100dvh;
+    justify-content: center;
+ /*To center Grid content along the inline axis (horizontally in a normal left-to-right layout) 
+ when the viewport is very narrow the project will still be in the center of the viewport */
+/* align-items: center;
+ To align Grid items to the center of their grid areas along the block axis (vertically in a normal layout)  */
+    font-size: 1rem;
+    font-family: Figtree, sans-serif;
+    font-weight: 500;
+    background-color: var(--Yellow);
+    padding: 2rem;
+/* prevent content from touching the viewport edges */
+}
+main {
+    grid-row: 2;        
+    color: var(--Gray500);
+}
+
+.blog-preview-card {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+/* Stretches flex items along the cross axis to fill the available space
+without this property the images will not stretch to fill the available space */
+    gap: 1rem;
+    background-color: var(--White);
+    padding: 1.5rem;
+    width: 90%;
+    margin: 0 auto;
+/* To make the card responsive while leaving some horizontal space around it. 
+without this the card will not center itself horizontally if the viewport is narrower than the card's width. */
+    max-width: 27rem;
+    border-radius: 1rem;
+    border: 1px solid black;
+    box-shadow: 8px 8px 0px black;
+/* box-shadow: 
+1. left/right shift (positive right)
+2. up/down shift (positive down)
+3. how much blur
+4. color */
+}
+.blog-img {
+    border-radius: 1rem;
+    overflow: hidden;
+}
+.blog-img img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+.card-content {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+.eyebrow {
+    padding: 0.75rem;
+    background-color: var(--Yellow);
+    color: var(--Gray950);
+    font-weight: 800;
+    align-self: flex-start;
+/* To prevent the eyebrow from stretching across the full width and align it to the start */
+    border-radius: 0.5rem;
+}
+.Published {
+    font-weight: 800;
+}
+h1 {
+    font-size: 1.5rem;
+    font-weight: 800;
+}
+h1 a {
+    text-decoration: none;
+    color: var(--Gray950);
+}
+h1 a:hover {
+    color: var(--Yellow);
+/* Apply hover effect only when hovering directly over the link text */
+}
+/* 
+h1:hover a {
+    color: var(--Yellow);
+Apply hover effect to the link when hovering anywhere inside the h1 block
+} 
+*/
+.blog-author {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+.blog-author img {
+    width: 2.5rem;
+    height: auto;
+}
+.blog-author p {
+    color: var(--Gray950);
+    font-weight: 800;
+}
+.attribution {
+    grid-row: 3;
+    align-self: center;
+/* the footer content will be in the center of the footer vertically */
+    text-align: center;
+    margin-top: 1rem;
+}
