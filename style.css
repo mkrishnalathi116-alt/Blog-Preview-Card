@@ -33,6 +33,7 @@ body {
     background-color: var(--Yellow);
     padding: 2rem;
 /* prevent content from touching the viewport edges */
+    line-height: 1.5;
 }
 main {
     grid-row: 2;        
